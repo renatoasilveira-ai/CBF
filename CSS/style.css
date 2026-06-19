@@ -1,0 +1,312 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* CABEÇALHO */
+.cabecalho {
+    background-color: #002766;
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border-bottom: 5px solid #ffcc00;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    height: 80px;
+    object-fit: contain;
+}
+
+.cabecalho h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #ffcc00;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #009c3b;
+}
+
+/* SEÇÕES */
+h2 {
+    color: #002766;
+    margin-bottom: 15px;
+    border-left: 5px solid #009c3b;
+    padding-left: 10px;
+}
+
+.secao_principal > h2, 
+.secao_principal > p {
+    text-align: center;
+    border-left: none;
+}
+
+.posicao_secao {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+/* GRADE DE JOGADORES */
+.linha_jogadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card_jogador {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 4px solid #009c3b;
+    transition: transform 0.2s;
+}
+
+.card_jogador:hover {
+    transform: translateY(-5px);
+}
+
+.card_jogador img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+.card_jogador h3 {
+    font-size: 1.1rem;
+    color: #002766;
+    margin: 10px 0 5px 0;
+}
+
+.card_jogador .clube {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* AGENDA DE JOGOS */
+#agenda {
+    background-color: #ebf3ed;
+    padding: 30px 20px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+}
+
+/* Classe com espaço resolvida usando seletor alternativo ou normal */
+.Lista\.de\.jogos, 
+div[class*="Lista de jogos"] {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card-jogo {
+    background-color: #fff;
+    border-left: 5px solid #ffcc00;
+    padding: 15px 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.card-jogo small {
+    text-transform: uppercase;
+    color: #888;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.confronto {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.confronto img {
+    width: 35px;
+    height: auto;
+}
+
+.confronto .x {
+    color: #ffcc00;
+    background-color: #002766;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.card-jogo p {
+    font-weight: bold;
+    color: #555;
+}
+
+/* FORMULÁRIO */
+#formulario {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.form input, 
+.form textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form input:focus, 
+.form textarea:focus {
+    border-color: #009c3b;
+    outline: none;
+}
+
+.form button {
+    background-color: #009c3b;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.form button:hover {
+    background-color: #007a2e;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .cabecalho { flex-direction: column; text-align: center; }
+    .card_jogo { flex-direction: column; gap: 10px; text-align: center; }
+}
+.banner-selecao {
+    width: 100%;             /* Garante que o container ocupe toda a largura da tela */
+    height: 100%;           /* Define uma altura fixa ideal para o banner */
+    overflow: hidden;        /* Esconde qualquer sobra da imagem caso ela seja gigante */
+    background-color: #002766; /* Cor de fundo caso a imagem demore a carregar */
+}
+.banner-selecao img {
+    width: 100%;             /* A imagem se estica para cobrir a largura do bloco */
+    height: 100%;            /* A imagem se estica para cobrir a altura do bloco */
+}
+
+/* ==========================================================================
+   9. SEÇÃO DE TÍTULOS (COPAS) - CONFIGURAÇÃO DE 3 POR LINHA
+   ========================================================================== */
+#titulos {
+    padding: 60px 20px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+#titulos h2 {
+    color: #002776;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+#titulos p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* O SEGREDO: Força 3 colunas no computador e vira lista no celular */
+.linha-copas {
+    display: grid;
+    /* "repeat(3, 1fr)" cria 3 colunas com tamanhos exatamente iguais */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;              /* Espaço generoso entre os cards */
+    max-width: 1000px;      /* Segura o tamanho máximo da fileira para não esticar demais */
+    margin: 0 auto;         /* Centraliza o bloco inteiro das copas na tela */
+}
+
+/* O Card individual de cada Copa (simplificado) */
+.card-titulo {
+    background: #f7f9fc;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.card-titulo .ano {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #002776;
+    margin-bottom: 12px;
+    border-left: 4px solid #FFDF00; 
+    padding-left: 8px;
+}
+
+.card-titulo img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; 
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.card-titulo p {
+    font-size: 0.9rem;
+    line-height: 1.5; 
+    color: #444 !important; 
+}
+
+/* 📱 BÔNUS: No celular não cabem 3 na linha. Esse código avisa que nas telas menores 
+   as copas devem ficar em uma coluna única, um embaixo do outro, para não quebrar o layout. */
+@media (max-width: 768px) {
+    .linha-copas {
+        grid-template-columns: 1fr; /* Muda para 1 coluna no celular */
+    }
+}
