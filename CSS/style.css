@@ -239,3 +239,74 @@ div[class*="Lista de jogos"] {
     width: 100%;             /* A imagem se estica para cobrir a largura do bloco */
     height: 100%;            /* A imagem se estica para cobrir a altura do bloco */
 }
+
+/* ==========================================================================
+   9. SEÇÃO DE TÍTULOS (COPAS) - CONFIGURAÇÃO DE 3 POR LINHA
+   ========================================================================== */
+#titulos {
+    padding: 60px 20px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+#titulos h2 {
+    color: #002776;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+#titulos p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* O SEGREDO: Força 3 colunas no computador e vira lista no celular */
+.linha-copas {
+    display: grid;
+    /* "repeat(3, 1fr)" cria 3 colunas com tamanhos exatamente iguais */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;              /* Espaço generoso entre os cards */
+    max-width: 1000px;      /* Segura o tamanho máximo da fileira para não esticar demais */
+    margin: 0 auto;         /* Centraliza o bloco inteiro das copas na tela */
+}
+
+/* O Card individual de cada Copa (simplificado) */
+.card-titulo {
+    background: #f7f9fc;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.card-titulo .ano {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #002776;
+    margin-bottom: 12px;
+    border-left: 4px solid #FFDF00; 
+    padding-left: 8px;
+}
+
+.card-titulo img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; 
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.card-titulo p {
+    font-size: 0.9rem;
+    line-height: 1.5; 
+    color: #444 !important; 
+}
+
+/* 📱 BÔNUS: No celular não cabem 3 na linha. Esse código avisa que nas telas menores 
+   as copas devem ficar em uma coluna única, um embaixo do outro, para não quebrar o layout. */
+@media (max-width: 768px) {
+    .linha-copas {
+        grid-template-columns: 1fr; /* Muda para 1 coluna no celular */
+    }
+}
