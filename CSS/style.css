@@ -310,3 +310,9 @@ div[class*="Lista de jogos"] {
         grid-template-columns: 1fr; /* Muda para 1 coluna no celular */
     }
 }
+
+.botao {
+    box-shadow: 0 0px 0px rgba(0,0,0,0.05);
+    border: 1px solid #ffffff;
+    background-color: white;
+}
